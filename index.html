@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>English janala | Berst platform for learning English</title>
+    <link rel="shortcut icon" href="./assets/logo.png" type="image/x-icon" />
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Poppins:wght@100;400;700&display=swap" rel="stylesheet" />
+
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <style>
+      .font-bangla { font-family: 'Hind Siliguri', sans-serif; }
+      body { font-family: 'Poppins', sans-serif; }
+    </style>
+  </head>
+
+  <body class="pt-20"> <header>
+      <div class="navbar bg-base-100 shadow-sm fixed top-0 left-0 z-50 px-4 md:px-10">
+        <div class="navbar-start">
+          <div class="dropdown">
+            <div tabindex="0" role="button" class="btn btn-ghost lg:hidden">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h8m-8 6h16" />
+              </svg>
+            </div>
+            <ul tabindex="0" class="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow">
+              <li><a href=""><i class="fa-solid fa-circle-question"></i>FAQ</a></li>
+              <li><a href=""><i class="fa-solid fa-book-open"></i>Learn</a></li>
+              <li><a href=""><i class="fa-solid fa-arrow-right-from-bracket"></i>Logout</a></li>
+            </ul>
+          </div>
+          <a class="flex items-center gap-2">
+            <span class="text-lg font-bold">English</span>
+            <img src="./assets/logo.png" alt="logo" class="w-8">
+            <span class="font-bangla font-semibold text-lg">জানালা</span>
+          </a>
+        </div>
+        <div class="navbar-end hidden lg:flex">
+          <ul class="menu menu-horizontal px-1 space-x-2">
+            <li><a href="" class="btn btn-outline btn-primary btn-sm"> <i class="fa-solid fa-circle-question"></i>FAQ</a></li>
+            <li><a href="" class="btn btn-outline btn-primary btn-sm"> <i class="fa-solid fa-book-open"></i>Learn</a></li>
+            <li><a href="" class="btn btn-primary btn-sm text-white"> <i class="fa-solid fa-arrow-right-from-bracket"></i>Logout</a></li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <main class="container mx-auto px-4">
+    
+      <section class="flex flex-col-reverse md:flex-row gap-10 justify-between items-center py-10 w-11/12 mx-auto">
+        <div class="flex-1 text-center md:text-left">
+          <h2 class="text-4xl lg:text-5xl font-bold mb-6"><span class="text-sky-400">English</span> is Easy!!</h2>
+          <p class="font-bangla text-gray-600 text-lg">
+            আজ থেকেই আপনার ভাষা শেখার যাত্রা শুরু করুন। আপনি যদি নতুন হন অথবা আপনার দক্ষতা বাড়াতে চান, 
+            আমাদের Interactive Lessons আপনাকে নিয়ে যাবে অন্য একটি Level এ
+          </p>
+          <form class="fieldset border-gray-300 rounded-box w-full max-w-xs border p-6 mt-8 mx-auto md:mx-0 space-y-4">
+            <input type="text" class="input input-bordered w-full" placeholder="Enter Your Name" required />
+            <input type="password" class="input input-bordered w-full" placeholder="Password" required />
+            <button class="btn btn-primary w-full" type="submit">Get Started</button>
+          </form>
+        </div>
+        <div class="flex-1 flex justify-center">
+          <img src="./assets/onim.png" alt="hero-img" class="max-w-full h-auto">
+        </div>
+      </section>
+
+      <section class="py-10">         
+        <h2 class="text-4xl text-center font-bold mb-10"><span class="text-sky-400">Let's</span> Learn Vocabularies</h2>
+        <div id="level-container" class="flex gap-6 flex-wrap justify-center">
+          </div>
+      </section>
+
+      <section class="flex justify-center my-10">
+        <div class="join">
+          <input id="input-search" type="text" placeholder="Search Vocabulary Now" class="input input-bordered join-item w-full md:w-80" required />
+          <button id="btn-search" class="btn btn-primary join-item">Search</button>
+        </div>
+      </section>
+
+      <section id="spinner" class="flex justify-center items-center py-10 hidden">
+        <span class="loading loading-bars loading-lg"></span>
+      </section>
+
+      <section id="word-container" class="bg-gray-100 p-6 md:p-10 w-11/12 mx-auto my-10 grid lg:grid-cols-3 gap-5 grid-cols-1 rounded-2xl">
+        <div class="text-center col-span-full py-10 space-y-4">
+          <p class="text-xl font-medium text-gray-400 font-bangla">আপনি এখনো কোন Lesson Select করেন নি</p>
+          <h2 class="font-bold text-3xl font-bangla">একটি Lesson Select করুন।</h2>
+        </div>
+      </section>
+      <section class="mb-20 w-11/12 mx-auto">
+    <h2 class="font-bold text-4xl text-center mb-12">
+        <span class="text-[#00bcff]">Frequently</span> Asked Questions
+    </h2>
+
+    <div class="space-y-4 w-full">
+        
+        <div class="collapse collapse-plus bg-base-200 rounded-2xl">
+            <input type="radio" name="faq-accordion" checked="checked" /> 
+            <div class="collapse-title text-xl font-medium p-5">
+                1. How can I start learning English on this website?
+            </div>
+            <div class="collapse-content px-5 pb-5"> 
+                <p class="opacity-70">You can start by exploring our beginner lessons, interactive exercises, and quizzes.</p>
+            </div>
+        </div>
+
+        <div class="collapse collapse-plus bg-base-200 rounded-2xl">
+            <input type="radio" name="faq-accordion" /> 
+            <div class="collapse-title text-xl font-medium p-5">
+                2. Is this website free to use?
+            </div>
+            <div class="collapse-content px-5 pb-5"> 
+                <p class="opacity-70">Yes, most of our basic features are completely free for all learners.</p>
+            </div>
+        </div>
+
+        <div class="collapse collapse-plus bg-base-200 rounded-2xl">
+            <input type="radio" name="faq-accordion" /> 
+            <div class="collapse-title text-xl font-medium p-5">
+                3. Do I need to create an account?
+            </div>
+            <div class="collapse-content px-5 pb-5"> 
+                <p class="opacity-70">You can browse many lessons without an account, but to track your progress, creating an account is recommended.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+      
+    </main>
+
+    <footer class="w-11/12 mx-auto bg-gray-100 p-4">
+    <div class="flex flex-col md:flex-row 
+                justify-between items-center 
+                text-center md:text-left 
+                gap-10 py-12 px-2">
+
+        <div class="space-y-4">
+            <a href="#" class="flex justify-center md:justify-start items-center gap-2">
+                <span class="text-2xl font-bold">English</span>
+                <img src="./assets/logo.png" alt="logo" class="w-8 h-8 object-contain">
+                <span class="font-bangla font-semibold text-2xl">জানালা</span>
+            </a>
+
+            <div class="space-y-2">
+                <h2 class="font-bangla font-bold text-lg text-gray-800">
+                    ইংরেজি শিখুন সহজে
+                </h2>
+                <p class="text-gray-500 text-sm">
+                    Providing Onifix-Tech Applications since 2026
+                </p>
+            </div>
+        </div>
+
+        <div class="flex flex-col items-center md:items-start">
+            <h2 class="font-semibold mb-4 text-gray-700">Follow us</h2>
+            <div class="flex justify-center md:justify-start gap-6 text-3xl">
+                <i class="fa-brands fa-facebook cursor-pointer hover:text-blue-600 transition-colors"></i>
+                <i class="fa-brands fa-youtube cursor-pointer hover:text-red-600 transition-colors"></i>
+                <i class="fa-brands fa-instagram cursor-pointer hover:text-pink-600 transition-colors"></i>
+            </div>
+        </div>
+
+    </div>
+</footer> 
+    
+    <dialog id="Word_modal" class="modal modal-bottom sm:modal-middle">
+      <div class="modal-box">
+        <div id="details-container" class="space-y-5"></div>
+        <div class="modal-action">
+          <form method="dialog">
+            <button class="btn">Close</button>
+          </form>
+        </div>
+      </div>
+    </dialog>
+
+    <script src="./script/index.js"></script>
+  </body>
+</html>
